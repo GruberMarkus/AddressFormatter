@@ -1,15 +1,15 @@
 # AddressFormatter
 
-Address formatting for PowerShell using the templates from https://github.com/OpenCageData/address-formatting.
+Address formatting for PowerShell using the templates from [OpenCageData address-formatting](https://github.com/OpenCageData/address-formatting).
 
 Works cross-platform: PowerShell 5.1 on Windows, PowerShell (pwsh) 7+ on Windows, Linux, and macOS
 
-Based on Perl implementation https://metacpan.org/dist/Geo-Address-Formatter.
+Based on OpenCageData's [Perl reference implementation](https://metacpan.org/dist/Geo-Address-Formatter).
 
-# Usage
+## Usage
 
 1. Import module  
-   `Import-Module 'c:\your_modules_path\AddressFormatter\AddressFormatter.psd1'`
+   `Import-Module 'c:\your_modules_path\AddressFormatter\AddressFormatter.psm1'`
 2. Format address using `Format-PostalAddress`
 
    ```powershell
@@ -43,11 +43,11 @@ Based on Perl implementation https://metacpan.org/dist/Geo-Address-Formatter.
    Format-PostalAddress @FormatPostAddressOptions
    ```
 
-# Usage examples
+## Usage examples
 
 Note the subtle country specific formatting differences in the following examples, such as where the house number and the postcode is placed.
 
-## Austrian Presidential Office
+### Austrian Presidential Office
 
 ```powershell
 $FormatPostAddressOptions = @{
@@ -73,7 +73,7 @@ Format-PostalAddress @FormatPostAddressOptions
 
 The PowerShell commands above give the following result:
 
-```
+```plaintext
 Bürger:innenservice
 Österreichische Präsidentschaftskanzlei
 Hofburg
@@ -82,7 +82,7 @@ Ballhausplatz 1
 Austria
 ```
 
-## USA White House
+### USA White House
 
 ```powershell
 $FormatPostAddressOptions = @{
@@ -104,7 +104,7 @@ Format-PostalAddress @FormatPostAddressOptions
 
 The PowerShell commands above give the following result:
 
-```
+```plaintext
 The White House
 1600 Pennsylvania Avenue, N.W.
 Washington, DC 20500
@@ -113,9 +113,9 @@ United States of America
 
 Note that the country name 'USA' has been automatically corrected to 'United States of America'.
 
-# Admin tasks
+## Admin tasks
 
-## Update address templates and test cases
+### Update address templates and test cases
 
 Address templates and test cases are stored in the folder `subModules\OpenCageData\address-formatting`. This folder is a git submodule, which is basically a clone of the repository `https://github.com/OpenCageData/address-formatting`.
 
@@ -147,28 +147,28 @@ if (Test-Path -LiteralPath '.gitmodules') {
 }
 ```
 
-## Run tests
+### Run tests
 
 Run `.\tests\tests.ps1` to run the tests. Only errors and a summary will be logged.
 
 Example output:
 
-```
-Start script @2026-10-08T06:59:11+02:00@
+```plaintext
+Start script @2026-12-03T11:58:18+01:00@
 
 Import modules
   AddressFormatter
   powershell-yaml
 
 Submodule OpenCageData/address-formatting
-  Commit ed1411e, dated 2026-10-08T06:57:31+02:00
+  Latest upstream commit d4333aa, dated 2026-12-02T17:00:51+01:00
 
 Running test cases
-  469 test cases from 256 files
+  475 test cases from 256 files
 
 Test results
-  Passed: 469/469 (100,00 %)
-  Failed: 0/469 (0,00 %)
+  Passed: 475/475 (100,00 %)
+  Failed: 0/475 (0,00 %)
 
-End script @2026-10-08T06:59:21+02:00@
+End script @2026-12-03T11:58:24+01:00@
 ```

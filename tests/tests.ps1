@@ -11,21 +11,31 @@ Import-Module (Join-Path $PSScriptRoot '..\nestedModules\powershell-yaml')
 $submoduleID = 'subModules/OpenCageData/address-formatting'
 $gitModulesFile = Join-Path $PSScriptRoot '..\.gitmodules'
 
-# Query the .gitmodules file directly using git config
+# Query the submodule path and tracked branch from .gitmodules
 $relativeModulePath = git config -f $gitModulesFile --get "submodule.$($submoduleID).path"
+$submoduleBranch = git config -f $gitModulesFile --get "submodule.$($submoduleID).branch"
 
-if ($null -ne $relativeModulePath) {
+if (($null -ne $relativeModulePath) -and ($null -ne $submoduleBranch)) {
     # Resolve to absolute path relative to the .gitmodules file
     $submoduleRoot = Join-Path (Split-Path $gitModulesFile) $relativeModulePath
-    $gitInfo = git -C $submoduleRoot log -1 --format="%h|%cI" 2>$null
+    $upstreamRef = "origin/$submoduleBranch"
+    $gitInfo = git -C $submoduleRoot log -1 --format="%h|%cI" $upstreamRef 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        $gitInfo = "Could not resolve upstream ref '$upstreamRef'"
+    }
 } else {
-    $gitInfo = "Could not resolve submodule ID '$submoduleID'"
+    $gitInfo = "Could not resolve submodule path or branch for '$submoduleID'"
 }
 
 
 Write-Host
 Write-Host 'Submodule OpenCageData/address-formatting'
-Write-Host "  Commit $($gitInfo.Split('|')[0]), dated $($gitInfo.Split('|')[1])"
+if ($gitInfo -match '\|') {
+    $gitInfoParts = $gitInfo -split '\|', 2
+    Write-Host "  Latest upstream commit $($gitInfoParts[0]), dated $($gitInfoParts[1])"
+} else {
+    Write-Host "  $gitInfo"
+}
 
 
 Write-Host

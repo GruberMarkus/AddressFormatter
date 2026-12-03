@@ -24,7 +24,7 @@
 
 # The original function is renamed to keep the module entry point clean
 function Format-PostalAddressInternal {
-    # Original Format-PostalAddress logic goes here...
+    # Original Format-PostalAddress logic goes here…
     param(
         [Parameter(Mandatory, Position = 0)][hashtable]$Components,
 
@@ -228,7 +228,7 @@ $Script:AddrFmt = @{
     Templates             = @{}   # country templates + default
     ComponentAliases      = @{}   # primary -> [aliases]
     Component2Type        = @{}   # alias -> primary
-    OrderedComponents     = @()   # [ primary1, alias1a, alias1b, primary2, ... ]
+    OrderedComponents     = @()   # [ primary1, alias1a, alias1b, primary2, … ]
     HKnown                = @{}   # set of known component keys
     State_Codes           = @{}   # country_code -> map
     County_Codes          = @{}   # country_code -> map
@@ -713,8 +713,8 @@ function Render-Mustache {
 #   ('L', literal_text)         -- literal text
 #   ('E', key)                  -- escaped variable        {{ key }}
 #   ('U', key)                  -- unescaped variable      {{{ key }}} or {{& key }}
-#   ('S', key, body_nodes)      -- section                 {{# key }}...{{/ key }}
-#   ('I', key, body_nodes)      -- inverted section        {{^ key }}...{{/ key }}
+#   ('S', key, body_nodes)      -- section                 {{# key }}…{{/ key }}
+#   ('I', key, body_nodes)      -- inverted section        {{^ key }}…{{/ key }}
 function Compile-MustacheTemplate {
     param([string]$Template)
     if ([string]::IsNullOrEmpty($Template)) {
@@ -860,14 +860,14 @@ function Render-CompiledMustache {
     if ($top) { return $Sb.ToString() }
 }
 
-# Replace {{#first}}...{{/first}} with sentinel tags that we evaluate after render
+# Replace {{#first}}…{{/first}} with sentinel tags that we evaluate after render
 function Replace-TemplateLambdas {
     param([string]$TemplateText)
     if ($null -eq $TemplateText) { return $TemplateText }
     return $Script:RxFirst.Replace($TemplateText, { param($m) "FIRSTSTART$($m.Groups[1].Value)FIRSTEND" })
 }
 
-# Evaluate FIRSTSTART...FIRSTEND by selecting the first non-empty chunk (split on newline)
+# Evaluate FIRSTSTART…FIRSTEND by selecting the first non-empty chunk (split on newline)
 function Evaluate-TemplateLambdas {
     param([string]$Rendered)
     if ($null -eq $Rendered) { return '' }
@@ -1242,7 +1242,7 @@ function Compile-AllAbbreviations {
 # ------------------------------
 # Public: return final components after last Format-PostalAddress
 # ------------------------------
-function Get-FinalComponents {
+function Get-PostalAddressFinalComponents {
     if ($null -ne $Script:AddrFmt.FinalComponents) { return $Script:AddrFmt.FinalComponents }
     Warn-If 'final_components not yet set'
     return $null
@@ -1757,15 +1757,12 @@ function Find-UnknownComponents {
 
 $OutputEncoding = [Console]::InputEncoding = [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding
 
-# Resolve the OpenCage configuration relative to this module. Build the path
-# one segment at a time for portability.
-$confPath = Join-Path -Path $PSScriptRoot -ChildPath 'subModules'
-$confPath = Join-Path -Path $confPath -ChildPath 'OpenCageData'
-$confPath = Join-Path -Path $confPath -ChildPath 'address-formatting'
-$confPath = Join-Path -Path $confPath -ChildPath 'conf'
+$yamlModulePath = Join-Path -Path $PSScriptRoot -ChildPath 'nestedModules/powershell-yaml/powershell-yaml.psm1'
+if (Test-Path -LiteralPath $yamlModulePath) {
+    Import-Module -Name $yamlModulePath -ErrorAction Stop
+}
 
-# Dynamically load and analyze components.yaml and the remaining configuration
-# once when the module is imported.
-New-AddressFormatter -ConfPath $confPath
+# Dynamically load and analyze components.yaml and the remaining configuration once when the module is imported.
+New-AddressFormatter -ConfPath (Join-Path -Path $PSScriptRoot -ChildPath 'subModules/OpenCageData/address-formatting/conf')
 
-Export-ModuleMember -Function Format-PostalAddress, Get-FinalComponents
+Export-ModuleMember -Function Format-PostalAddress, Get-PostalAddressFinalComponents
