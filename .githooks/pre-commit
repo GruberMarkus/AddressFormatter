@@ -1,0 +1,3 @@
+#!/bin/sh
+pwsh -NoProfile -File "./tools/UpdateModuleVersion.ps1"
+git add AddressFormatter.psd1

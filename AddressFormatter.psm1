@@ -1757,7 +1757,7 @@ function Find-UnknownComponents {
 
 $OutputEncoding = [Console]::InputEncoding = [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding
 
-$yamlModulePath = Join-Path -Path $PSScriptRoot -ChildPath 'nestedModules/powershell-yaml/powershell-yaml.psm1'
+$yamlModulePath = Join-Path -Path $PSScriptRoot -ChildPath 'nestedModules/powershell-yaml'
 if (Test-Path -LiteralPath $yamlModulePath) {
     Import-Module -Name $yamlModulePath -ErrorAction Stop
 }
@@ -1765,4 +1765,8 @@ if (Test-Path -LiteralPath $yamlModulePath) {
 # Dynamically load and analyze components.yaml and the remaining configuration once when the module is imported.
 New-AddressFormatter -ConfPath (Join-Path -Path $PSScriptRoot -ChildPath 'subModules/OpenCageData/address-formatting/conf')
 
-Export-ModuleMember -Function Format-PostalAddress, Get-PostalAddressFinalComponents
+# AddressFormatter.psm1
+Export-ModuleMember -Function @(
+    'Format-PostalAddress'
+    'Get-PostalAddressFinalComponents'
+)
