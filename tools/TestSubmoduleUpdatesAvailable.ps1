@@ -1,3 +1,5 @@
+# Tests whether configured submodules have updates available from their origin branches.
+
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
@@ -38,7 +40,7 @@ foreach ($entry in $submoduleEntries) {
         continue
     }
 
-    $available = & git -C $submodulePath rev-list --count "HEAD..FETCH_HEAD"
+    $available = & git -C $submodulePath rev-list --count 'HEAD..FETCH_HEAD'
     if ($LASTEXITCODE -ne 0) {
         throw "Unable to compare the checked-out and remote commits for '$relativePath'."
     }
