@@ -1,5 +1,10 @@
 # Tests whether configured submodules have updates available from their origin branches.
 
+[CmdletBinding()]
+param (
+    [switch]$NoTerminal
+)
+
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
@@ -57,4 +62,30 @@ if ($updatesFound) {
         Write-Host 'Commit cancelled. Update the submodule, stage its new pointer, and commit again.'
         exit 1
     }
+}
+
+if ($updatesFound) {
+    if ($NoTerminal -and $env:OS -eq 'Windows_NT' -and [Environment]::UserInteractive) {
+        Add-Type -AssemblyName System.Windows.Forms
+        $choice = [System.Windows.Forms.MessageBox]::Show(
+            'Updated submodules are available. Cancel commit?',
+            'AddressFormatter',
+            [System.Windows.Forms.MessageBoxButtons]::YesNo,
+            [System.Windows.Forms.MessageBoxIcon]::Question,
+            [System.Windows.Forms.MessageBoxDefaultButton]::Button2
+        )
+        $cancelCommit = $choice -eq [System.Windows.Forms.DialogResult]::Yes
+    } elseif ($NoTerminal) {
+        Write-Warning 'Submodules were not updated because no interactive terminal or desktop is available.'
+        $cancelCommit = $true
+    } else {
+        $continue = Read-Host 'Updated submodules are available. Cancel commit? [y/N]'
+        $cancelCommit = $continue -match '^(?i:y(?:es)?)$'
+    }
+
+    if ($cancelCommit) {
+        exit 1
+    }
+} else {
+    Write-Host 'Submodules are up to date; no prompt is needed.'
 }
