@@ -1765,7 +1765,7 @@ if (Test-Path -LiteralPath $yamlModulePath) {
 # Dynamically load and analyze components.yaml and the remaining configuration once when the module is imported.
 New-AddressFormatter -ConfPath (Join-Path -Path $PSScriptRoot -ChildPath 'subModules/OpenCageData/address-formatting/conf')
 
-# AddressFormatter.psm1
+# Export public functions for external use
 Export-ModuleMember -Function @(
     'Format-PostalAddress'
     'Get-PostalAddressFinalComponents'

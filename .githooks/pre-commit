@@ -1,5 +1,5 @@
 #!/bin/sh
 set -e
 
-pwsh -NoProfile -File "./tools/UpdateModuleVersion.ps1"
+pwsh -NoProfile -File "./tools/UpdateModuleVersionAtCommit.ps1"
 git add -- AddressFormatter.psd1
