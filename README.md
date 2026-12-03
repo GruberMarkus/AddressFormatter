@@ -9,7 +9,7 @@ Based on OpenCageData's [Perl reference implementation](https://metacpan.org/dis
 ## Usage
 
 1. Import module  
-   `Import-Module 'c:\your_modules_path\AddressFormatter\AddressFormatter.psm1'`
+   `Import-Module 'c:\your_modules_path\AddressFormatter'`
 2. Format address using `Format-PostalAddress`
 
    ```powershell
