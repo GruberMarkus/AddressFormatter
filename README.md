@@ -128,14 +128,14 @@ Run `.\tools\tests.ps1` to run the tests. Only errors and a summary will be logg
 Example output:
 
 ```plaintext
-Start script @2026-12-03T11:58:18+01:00@
+Start script @2026-12-17T15:14:57+01:00@
 
 Import modules
   AddressFormatter
   powershell-yaml
 
 Submodule OpenCageData/address-formatting
-  Latest upstream commit d4333aa, dated 2026-12-02T17:00:51+01:00
+  Latest upstream commit 4388c4f, dated 2026-12-14T13:12:40+01:00
 
 Running test cases
   475 test cases from 256 files
@@ -144,5 +144,5 @@ Test results
   Passed: 475/475 (100,00 %)
   Failed: 0/475 (0,00 %)
 
-End script @2026-12-03T11:58:24+01:00@
+End script @2026-12-17T15:15:07+01:00@
 ```
